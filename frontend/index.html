@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather News Agent · AutoGen</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237cf0d0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script type="importmap">
+{ "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive 3D Earth"></canvas>
+
+<header class="brand"><div class="orb"></div><b>Weather News Agent</b><span>AutoGen · DuckDuckGo</span></header>
+
+<!-- Left column: live weather for the searched place -->
+<section class="wx" id="wx" aria-live="polite">
+  <div class="wx-empty" id="wxEmpty">
+    <h1>Where to?</h1>
+    <p>Ask about any city on the right. The Earth turns to it and its live weather appears here.</p>
+    <p class="hint">Drag the globe to spin it · scroll to zoom</p>
+  </div>
+
+  <div class="wx-loading hidden" id="wxLoading"><span class="spinner"></span><span id="wxLoadingText">Finding the city…</span></div>
+
+  <div class="wx-body hidden" id="wxBody">
+    <div class="wx-place">
+      <h1 id="wCity"></h1>
+      <p id="wRegion"></p>
+      <p class="wx-time" id="wTime"></p>
+    </div>
+
+    <div class="wx-now">
+      <div class="wx-icon" id="wIcon"></div>
+      <div>
+        <div class="wx-temp" id="wTemp"></div>
+        <div class="wx-cond" id="wCond"></div>
+      </div>
+    </div>
+    <p class="wx-summary" id="wSummary"></p>
+
+    <div class="wx-grid">
+      <div class="tile"><span class="k">Humidity</span><span class="v" id="wHum"></span></div>
+      <div class="tile"><span class="k">Wind</span><span class="v" id="wWind"></span></div>
+      <div class="tile"><span class="k">Rain chance</span><span class="v" id="wRain"></span></div>
+      <div class="tile"><span class="k">UV index</span><span class="v" id="wUv"></span></div>
+    </div>
+
+    <div class="wx-days">
+      <div class="section-label">Next days</div>
+      <div id="wDays"></div>
+    </div>
+    <p class="wx-src">Live data from Open-Meteo</p>
+  </div>
+</section>
+
+<!-- Right column: the AutoGen agent -->
+<aside class="panel">
+  <div class="panel-head">
+    <h2>What's the weather doing?</h2>
+    <p>Ask anything about today's weather in a city or area.</p>
+    <form class="ask" id="askForm" autocomplete="off">
+      <input id="q" maxlength="300" placeholder="e.g. Will it rain in Chennai this evening?" aria-label="Your weather question">
+      <button id="go" type="submit">Ask</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <label class="toggle">
+      <span class="switch"><input type="checkbox" id="reflect" checked><i></i></span>
+      <span><code>reflect_on_tool_use</code> <span id="reflectState">on: agent writes the answer</span></span>
+    </label>
+  </div>
+  <div class="panel-body" id="body">
+    <div class="empty" id="empty">
+      <ol>
+        <li>The agent decides to call <code>search_weather_news</code></li>
+        <li>DuckDuckGo returns today's headlines (no API key)</li>
+        <li>The agent reads them and replies in exactly 3 lines</li>
+      </ol>
+    </div>
+    <div id="err"></div>
+    <div id="ansWrap" class="hidden"><div class="section-label">Agent reply</div><div class="answer" id="answer"></div></div>
+    <div id="tlWrap" class="hidden"><div class="section-label">How the agent got there</div><ul class="timeline" id="timeline"></ul></div>
+    <div id="srcWrap" class="hidden"><div class="section-label">Headlines the agent read</div><div class="sources" id="sources"></div></div>
+  </div>
+  <div class="panel-foot"><span id="modelName">AssistantAgent</span><span>tool: search_weather_news</span></div>
+</aside>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

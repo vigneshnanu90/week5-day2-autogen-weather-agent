@@ -1,0 +1,5 @@
+autogen-agentchat
+autogen-ext[openai]
+ddgs
+fastapi
+uvicorn[standard]
